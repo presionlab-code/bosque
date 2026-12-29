@@ -282,7 +282,7 @@ class Inicio : ComponentActivity() {
                     var tarjetas by remember { mutableStateOf(Reloj.quiereTarjetas(this@Inicio)) }
                     if (Reloj.puede(this@Inicio)) Op("Avisos en el bloqueo", if (tarjetas) "Tarjetas completas. Toca para dejar solo siluetas" else "Solo siluetas. Toca para ver las tarjetas completas") { tarjetas = !tarjetas; val si = tarjetas; lifecycleScopeLanza { Reloj.ponTarjetas(applicationContext, si) } }
                     Op("Dejarlo listo", "Bloqueo, sonidos, fondo y tu paquete") { cierra(); startActivity(Intent(this@Inicio, Preparar::class.java)) }
-                    Op("Actualizar Bosque", "Tienes la ${BuildConfig.VERSION_NAME}") { cierra(); startActivity(Intent(this@Inicio, Preparar::class.java)) }
+                    Op("Actualizar Bosque", "Tienes la ${BuildConfig.VERSION_NAME}") { cierra(); startActivity(Intent(this@Inicio, Preparar::class.java).putExtra("actualizar", true)) }
                     Op("Ajustes del teléfono") { cierra(); startActivity(Intent(Settings.ACTION_SETTINGS)) } }
             }
         } }

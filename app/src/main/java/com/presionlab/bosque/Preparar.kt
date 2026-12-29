@@ -38,13 +38,16 @@ class Estado(c: Context) {
 class Preparar : ComponentActivity() {
     private var mira by mutableIntStateOf(0)
     private lateinit var nueva: Actualizar
-    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(0), androidx.activity.SystemBarStyle.dark(0)); nueva = Actualizar(this); setContent { Lienzo { Todo() } } }
+    private var solo by mutableStateOf(false)
+    // Si ya estaba abierta, Android la reusa: hay que mirar otra vez qué le pidieron
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); solo = i.getBooleanExtra("actualizar", false) }
+    override fun onCreate(b: Bundle?) { super.onCreate(b); enableEdgeToEdge(androidx.activity.SystemBarStyle.dark(0), androidx.activity.SystemBarStyle.dark(0)); nueva = Actualizar(this); solo = intent.getBooleanExtra("actualizar", false); setContent { Lienzo { if (solo) SoloNueva() else Todo() } } }
     override fun onResume() { super.onResume(); mira++ }
     override fun onDestroy() { nueva.soltar(); super.onDestroy() }
     private fun ve(i: Intent) { runCatching { startActivity(i) } }
 
     @Composable private fun Todo() {
-        val e = remember(mira, Arreglo.vuelta) { Estado(this) }; val rumbo = rememberCoroutineScope()
+        val e = remember(mira, Arreglo.vuelta) { Estado(this) }
         val avisar = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) { Emparejar.empieza(this); ve(Intent(Settings.ACTION_APPLICATION_DEVELOPMENT_SETTINGS)) } }
         val rol = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { mira++ }
         var trajo by remember { mutableStateOf("") }
@@ -77,17 +80,27 @@ class Preparar : ComponentActivity() {
             Boton(if (Paquete.puesto(this@Preparar)) "Cambiar el paquete" else "Traer un paquete", false) { abre.launch(arrayOf("application/zip", "application/x-zip-compressed", "application/octet-stream")) }
             if (Paquete.puesto(this@Preparar)) Boton("Volver al paisaje de Bosque", false) { thread { Paquete.quita(applicationContext); runOnUiThread { trajo = ""; mira++ } } }
             Titulito("Actualizar")
-            T("Tienes Bosque ${BuildConfig.VERSION_NAME}", 15f, Tenue)
-            when (val p = nueva.paso) {
-                Paso.Nada -> Boton("Buscar una versión nueva", false) { rumbo.launch { nueva.buscar() } }
-                Paso.Buscando -> T("Buscando…", 16f, Crema, Modifier.padding(top = 14.dp))
-                Paso.AlDia -> { T("Es la más nueva.", 16f, Crema, Modifier.padding(top = 10.dp)); Boton("Buscar otra vez", false) { rumbo.launch { nueva.buscar() } } }
-                is Paso.Hay -> { T("Hay una nueva: ${p.version}", 19f, Crema, Modifier.padding(top = 12.dp), 600, Titulo); if (p.notas.isNotEmpty()) T(p.notas, 15f, Tenue, Modifier.padding(top = 4.dp)); Boton("Actualizar ahora", true) { rumbo.launch { nueva.instalar(p) } } }
-                is Paso.FaltaPermiso -> { T("Android te pide permitir que Bosque instale su actualización. Es una sola vez.", 15f, Crema, Modifier.padding(top = 10.dp)); Boton("Dar el permiso", true) { ve(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName"))) } }
-                is Paso.Bajando -> { T("Bajando… ${(p.parte * 100).toInt()} %", 16f, Crema, Modifier.padding(top = 14.dp)); Box(Modifier.padding(top = 10.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Borde)) { Box(Modifier.fillMaxWidth(p.parte).fillMaxHeight().background(Crema)) } }
-                Paso.Instalando -> T("Instalando…", 16f, Crema, Modifier.padding(top = 14.dp))
-                is Paso.Fallo -> { T(p.motivo, 16f, Crema, Modifier.padding(top = 10.dp)); Boton("Probar otra vez", false) { rumbo.launch { nueva.olvidar(); nueva.buscar() } } }
-            }
+            Nueva()
+        }
+    }
+    @Composable private fun Nueva() { val rumbo = rememberCoroutineScope()
+        T("Tienes Bosque ${BuildConfig.VERSION_NAME}", 15f, Tenue)
+        when (val p = nueva.paso) {
+            Paso.Nada -> Boton("Buscar una versión nueva", false) { rumbo.launch { nueva.buscar() } }
+            Paso.Buscando -> T("Buscando…", 16f, Crema, Modifier.padding(top = 14.dp))
+            Paso.AlDia -> { T("Es la más nueva.", 16f, Crema, Modifier.padding(top = 10.dp)); Boton("Buscar otra vez", false) { rumbo.launch { nueva.buscar() } } }
+            is Paso.Hay -> { T("Hay una nueva: ${p.version}", 19f, Crema, Modifier.padding(top = 12.dp), 600, Titulo); if (p.notas.isNotEmpty()) T(p.notas, 15f, Tenue, Modifier.padding(top = 4.dp)); Boton("Actualizar ahora", true) { rumbo.launch { nueva.instalar(p) } } }
+            is Paso.FaltaPermiso -> { T("Android te pide permitir que Bosque instale su actualización. Es una sola vez.", 15f, Crema, Modifier.padding(top = 10.dp)); Boton("Dar el permiso", true) { ve(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, android.net.Uri.parse("package:$packageName"))) } }
+            is Paso.Bajando -> { T("Bajando… ${(p.parte * 100).toInt()} %", 16f, Crema, Modifier.padding(top = 14.dp)); Box(Modifier.padding(top = 10.dp).fillMaxWidth().height(4.dp).clip(RoundedCornerShape(2.dp)).background(Borde)) { Box(Modifier.fillMaxWidth(p.parte).fillMaxHeight().background(Crema)) } }
+            Paso.Instalando -> T("Instalando…", 16f, Crema, Modifier.padding(top = 14.dp))
+            is Paso.Fallo -> { T(p.motivo, 16f, Crema, Modifier.padding(top = 10.dp)); Boton("Probar otra vez", false) { rumbo.launch { nueva.olvidar(); nueva.buscar() } } }
+        }
+    }
+    /** Lo que abre «Actualizar Bosque»: solo la versión, y busca de una vez. */
+    @Composable private fun SoloNueva() {
+        LaunchedEffect(mira) { nueva.seguir() }; LaunchedEffect(Unit) { if (nueva.paso == Paso.Nada || nueva.paso == Paso.AlDia) nueva.buscar() }
+        Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).navigationBarsPadding().padding(start = 28.dp, end = 28.dp, top = 28.dp, bottom = 40.dp)) {
+            T("Actualizar", 34f, Crema, peso = 700, f = Titulo, alto = 1.1f, junto = -.02f); Spacer(Modifier.height(12.dp)); Nueva()
         }
     }
     @Composable private fun Titulito(s: String) = T(s, 23f, Crema, Modifier.padding(top = 38.dp, bottom = 6.dp), 700, Titulo, 1.2f)
