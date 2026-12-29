@@ -1,0 +1,2 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><!-- Solo para probar el actualizador contra un servidor de esta computadora -->
+    <application android:usesCleartextTraffic="true" /></manifest>

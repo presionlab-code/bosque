@@ -1,0 +1,13 @@
+<resources>
+    <string name="app_name">Bosque</string>
+    <string name="bloqueo">Bosque: bloqueo</string>
+    <string name="bloqueo_que">La hora sale detrás de las montañas</string>
+    <color name="suelo">#2F1028</color>
+    <style name="Launcher" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/suelo</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:windowLayoutInDisplayCutoutMode">always</item>
+    </style>
+</resources>
