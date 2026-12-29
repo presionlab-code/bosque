@@ -15,7 +15,8 @@ La hora en palabras, tus ocho aplicaciones y un paisaje.</p>
 </p>
 
 **En esta página:** [Cómo funciona](#cómo-funciona) · [Instalar](#instalar) · [Configurar](#configurar) ·
-[Si algo pasa](#si-algo-pasa) · [Tu paquete](#tu-paquete) · [Privacidad](#privacidad) · [Armarla](#armarla)
+[Si algo pasa](#si-algo-pasa) · [Tu paquete](#tu-paquete) · [Privacidad](#privacidad) · [Armarla](#armarla) ·
+[Licencia](#licencia)
 
 ## Cómo funciona
 
@@ -178,6 +179,14 @@ corre `./publicar.sh` (con `--ensayo` lo arma sin publicar).
 | `Avisos.kt`, `Arriba.kt` | Las siluetas y lo que va pasando arriba |
 | `Preparar.kt`, `Actualizar.kt` | «Dejarlo listo» y las versiones nuevas |
 | `Paquete.kt`, `Iconos.kt`, `Sonidos.kt` | Paquete propio, íconos y sonidos |
+
+## Licencia
+
+El código de Bosque es software libre bajo la **GNU GPL versión 3** (ver [LICENSE](LICENSE)). Puedes usarlo, cambiarlo y
+compartirlo; si publicas una versión tuya, su código también tiene que ser abierto.
+
+El nombre y el logo de PresionLAB, y los íconos de sus aplicaciones, son marca de PresionLAB: no están
+bajo la GPL y no se deben modificar.
 
 ## De otros
 
