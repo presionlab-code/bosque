@@ -9,9 +9,9 @@ La hora en palabras, tus ocho aplicaciones y un paisaje.</p>
 <p align="center"><a href="https://github.com/presionlab-code/bosque/releases/latest"><b>Descargar la última versión</b></a> · Android 14 o más nuevo</p>
 
 <p align="center">
-  <img src="docs/capturas/inicio.webp" alt="Pantalla de inicio" width="230">
-  <img src="docs/capturas/bloqueo.webp" alt="Pantalla de bloqueo" width="230">
-  <img src="docs/capturas/lista.webp" alt="Todas las aplicaciones" width="230">
+  <img src="docs/capturas/inicio.webp" alt="Pantalla de inicio" width="31%">
+  <img src="docs/capturas/bloqueo.webp" alt="Pantalla de bloqueo" width="31%">
+  <img src="docs/capturas/lista.webp" alt="Todas las aplicaciones" width="31%">
 </p>
 
 **En esta página:** [Cómo funciona](#cómo-funciona) · [Instalar](#instalar) · [Configurar](#configurar) ·
@@ -110,9 +110,9 @@ Todo sale al **mantener presionado**: el paisaje para los ajustes de Bosque, o u
 ajustes también se abren tocando **Bosque** en la lista de aplicaciones.
 
 <p align="center">
-  <img src="docs/capturas/menu.webp" alt="Menú de Bosque" width="230">
-  <img src="docs/capturas/arriba.webp" alt="Escoger lo que sale arriba" width="230">
-  <img src="docs/capturas/opciones.webp" alt="Opciones de un ícono" width="230">
+  <img src="docs/capturas/menu.webp" alt="Menú de Bosque" width="31%">
+  <img src="docs/capturas/arriba.webp" alt="Escoger lo que sale arriba" width="31%">
+  <img src="docs/capturas/opciones.webp" alt="Opciones de un ícono" width="31%">
 </p>
 
 | Quiero… | Dónde está |
